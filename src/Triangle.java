@@ -2,6 +2,10 @@ public class Triangle extends Shape {
     private double height;
     private double base;
 
+
+    public Triangle() {
+    }
+
     public Triangle(double height, double base) {
         this.height = height;
         this.base = base;
@@ -22,6 +26,9 @@ public class Triangle extends Shape {
     }
 
     public void setHeight(double height) {
+        if (height <= 0) {
+            throw new IllegalArgumentException("Height must be bigger than 0");
+        }
         this.height = height;
     }
 
@@ -30,6 +37,9 @@ public class Triangle extends Shape {
     }
 
     public void setBase(double base) {
+        if (base <= 0) {
+            throw new IllegalArgumentException("Base must be bigger than 0");
+        }
         this.base = base;
     }
 

@@ -1,6 +1,9 @@
 public class Circle extends Shape {
     private double radius;
 
+    public Circle(){
+
+    }
     public Circle(double radius) {
         this.radius = radius;
     }
@@ -9,7 +12,10 @@ public class Circle extends Shape {
         return radius;
     }
 
-    public void setRadius(double radius) {
+    public void setRadius(double radius) throws IllegalArgumentException{
+        if (radius <= 0){
+            throw new IllegalArgumentException("Radius must be bigger than 0");
+        }
         this.radius = radius;
     }
 

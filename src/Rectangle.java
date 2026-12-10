@@ -2,6 +2,10 @@ public class Rectangle extends Shape {
     private double height;
     private double width;
 
+
+    public Rectangle() {
+    }
+
     public Rectangle(double height, double width) {
         this.height = height;
         this.width = width;
@@ -23,6 +27,9 @@ public class Rectangle extends Shape {
     }
 
     public void setHeight(double height) {
+        if (height <= 0) {
+            throw new IllegalArgumentException("Height must be bigger than 0");
+        }
         this.height = height;
     }
 
@@ -31,6 +38,9 @@ public class Rectangle extends Shape {
     }
 
     public void setWidth(double width) {
+        if (width <= 0) {
+            throw new IllegalArgumentException("width must be bigger than 0");
+        }
         this.width = width;
     }
 
