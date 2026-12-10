@@ -5,73 +5,72 @@ public class Main {
     public static void main(String[] args) {
         Scanner scanner = new Scanner(System.in);
 
-
-        // Circles
-        System.out.println("Circles: ");
+        String menu = """
+                \n\n
+                Hello to Shape Builder.
+                1- To make Circle
+                2- To make Rectangle
+                3- To make Triangle
+                4- To exit
+                """;
         String circleMessage = "Please Enter radius ";
-        Circle circle1 = new Circle();
-        Circle circle2 = new Circle();
-        Circle circle3 = new Circle();
-
-        // Take user input and setting radius
-        circle1.setRadius(scanDouble(circleMessage, scanner));
-        circle2.setRadius(scanDouble(circleMessage, scanner));
-        circle3.setRadius(scanDouble(circleMessage, scanner));
-
-        // Printing Calculation
-        System.out.println(circle1);
-        System.out.println(circle2);
-        System.out.println(circle3);
-
-        System.out.println();
-
-        // Rectangles
-        System.out.println("Rectangles: ");
         String widthMessage = "Please Enter width ";
         String heightMessage = "Please Enter height ";
-        Rectangle rectangle1 = new Rectangle();
-        Rectangle rectangle2 = new Rectangle();
-        Rectangle rectangle3 = new Rectangle();
-
-        // Take user input for height and width
-        rectangle1.setHeight(scanDouble(heightMessage, scanner));
-        rectangle1.setWidth(scanDouble(widthMessage, scanner));
-
-        rectangle2.setHeight(scanDouble(heightMessage, scanner));
-        rectangle2.setWidth(scanDouble(widthMessage, scanner));
-
-        rectangle3.setHeight(scanDouble(heightMessage, scanner));
-        rectangle3.setWidth(scanDouble(widthMessage, scanner));
-
-        // Printing Calculation
-        System.out.println(rectangle1);
-        System.out.println(rectangle2);
-        System.out.println(rectangle3);
-
-        System.out.println();
-// ------------------------------
-
-        // Rectangles
-        System.out.println("Triangles: ");
         String baseMessage = "Please Enter base ";
-        Triangle triangle1 = new Triangle();
-        Triangle triangle2 = new Triangle();
-        Triangle triangle3 = new Triangle();
 
-        // Take user input for height and base
-        triangle1.setHeight(scanDouble(heightMessage, scanner));
-        triangle1.setBase(scanDouble(baseMessage, scanner));
 
-        triangle2.setHeight(scanDouble(heightMessage, scanner));
-        triangle2.setBase(scanDouble(baseMessage, scanner));
+        int userInput = 0;
 
-        triangle3.setHeight(scanDouble(heightMessage, scanner));
-        triangle3.setBase(scanDouble(baseMessage, scanner));
+        do {
+            System.out.println(menu);
+            try {
+                userInput = scanner.nextInt();
+            } catch (InputMismatchException e) {
+                System.out.println("Enter a number");
+                scanner.nextLine();
+            }
 
-        // Printing Calculation
-        System.out.println(triangle1);
-        System.out.println(triangle2);
-        System.out.println(triangle3);
+            switch (userInput) {
+                case 1: {
+                    // Circles
+                    System.out.println("Circles: ");
+                    Circle circle = new Circle();
+                    // Take user input and setting radius
+                    circle.setRadius(scanDouble(circleMessage, scanner));
+
+                    // Printing Calculation
+                    System.out.println(circle);
+
+                }
+                break;
+                case 2: {
+                    System.out.println("Rectangles: ");
+                    Rectangle rectangle1 = new Rectangle();
+                    // Take user input for height and width
+                    rectangle1.setHeight(scanDouble(heightMessage, scanner));
+                    rectangle1.setWidth(scanDouble(widthMessage, scanner));
+                    // Printing Calculation
+                    System.out.println(rectangle1);
+
+                }
+                break;
+                case 3: {
+                    System.out.println("Triangles: ");
+                    Triangle triangle1 = new Triangle();
+                    // Take user input for height and base
+                    triangle1.setHeight(scanDouble(heightMessage, scanner));
+                    triangle1.setBase(scanDouble(baseMessage, scanner));
+                    // Printing Calculation
+                    System.out.println(triangle1);
+
+                }
+                break;
+                case 4:
+                    break;
+                default:
+                    System.out.println("Invalid number");
+            }
+        } while (userInput != 4);
 
     }
 
@@ -81,7 +80,7 @@ public class Main {
             try {
                 System.out.print(message);
                 input = scanner.nextDouble();
-                if (input <= 0){
+                if (input <= 0) {
                     System.out.println("Please enter a positive number");
                 }
             } catch (IllegalArgumentException e) {
@@ -93,4 +92,5 @@ public class Main {
         } while (input <= 0);
         return input;
     }
+
 }
