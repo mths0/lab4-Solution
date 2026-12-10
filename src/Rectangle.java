@@ -36,6 +36,6 @@ public class Rectangle extends Shape {
 
     @Override
     public String toString() {
-        return "Rectangle with height=" + height + "width=" + width + " Perimeter=" + calculateCircumference() + " Area=" + calculateArea();
+        return "Rectangle with height=" + height + " width=" + width + " Perimeter=" + calculateCircumference() + " Area=" + calculateArea();
     }
 }

@@ -35,7 +35,7 @@ public class Triangle extends Shape {
 
     @Override
     public String toString() {
-        return "Rectangle with height=" + height + "base=" + base + " Perimeter=" + calculateCircumference() + " Area=" + calculateArea();
+        return "Rectangle with height=" + height + " base=" + base + " Perimeter=" + calculateCircumference() + " Area=" + calculateArea();
     }
 
 }
